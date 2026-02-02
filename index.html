@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Background slideshow */
+  .slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slide 24s infinite;
+  }
+
+  .slideshow img:nth-child(1) { animation-delay: 0s; }
+  .slideshow img:nth-child(2) { animation-delay: 6s; }
+  .slideshow img:nth-child(3) { animation-delay: 12s; }
+  .slideshow img:nth-child(4) { animation-delay: 18s; }
+
+  @keyframes slide {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    25%  { opacity: 1; }
+    30%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Light overlay */
+  .overlay {
+    background: rgba(0,0,0,0.30);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  #countdown {
+    font-size: 26px;
+    margin: 15px 0;
+  }
+
+  .message {
+    font-size: 18px;
+    max-width: 540px;
+    line-height: 1.5;
+    background: rgba(0,0,0,0.22);
+    padding: 18px 22px;
+    border-radius: 12px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background images -->
+<div class="slideshow">
+  <img src="pic1.jpg">
+  <img src="pic2.jpg">
+  <img src="pic3.jpg">
+  <img src="pic4.jpg">
+</div>
+
+<!-- Text -->
+<div class="overlay">
+  <h1>Countdown to Your Special Day 🎂❤️</h1>
+
+  <div id="countdown"></div>
+
+  <div class="message">
+    As the countdown to your special day begins, it makes me realize just how lucky I am to have you —
+    <br><br>
+    <em>my calm in all my chaos ❤️</em>
+  </div>
+</div>
+
+<script>
+  const birthday = new Date("February 4, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML =
+        "🎉 HAPPY BIRTHDAY ❤️ 🎉";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      days + " Days " +
+      hours + " Hours " +
+      minutes + " Minutes " +
+      seconds + " Seconds";
+  }, 1000);
+</script>
+
+</body>
+</html>
